@@ -1,0 +1,70 @@
+/* Masar Student Workspace — Stylesheet (style.css) */
+/* Base typography & smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    html[lang="en"], html[lang="fr"] {
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Smooth animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out both;
+    }
+    .animate-float {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: rgba(71, 85, 105, 0.65);
+    }
+
+    /* Pepper curved sidebar corner handling for RTL / LTR */
+    .pepper-sidebar-panel {
+      border-top-right-radius: 38px;
+    }
+    html[dir="rtl"] .pepper-sidebar-panel {
+      border-top-right-radius: 0;
+      border-top-left-radius: 38px;
+    }
+
+    /* Contribution graph tooltip */
+    .contrib-cell {
+      transition: transform 0.12s ease, outline 0.12s ease;
+    }
+    .contrib-cell:hover {
+      transform: scale(1.28);
+      z-index: 10;
+    }

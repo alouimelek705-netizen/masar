@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masar | منصة مسار الدراسية</title>
+  <script src="script.js"></script>
+  <!-- Google Fonts: Cairo (Arabic & Latin) + Inter -->
+   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#121d2b',
+              light: '#1d2d42',
+              dark: '#0b121b'
+            },
+            coral: {
+              DEFAULT: '#e65c53',
+              hover: '#d44c43',
+              soft: '#fdeceb'
+            }
+          },
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  
+<link rel="stylesheet" href="style.css"></head>
+<body class="bg-[#f4f6f9] dark:bg-[#0b121b] text-[#121d2b] dark:text-slate-100 antialiased min-h-screen transition-colors duration-200">
+
+  <!-- ===================================================================== -->
+  <!-- 1. LANDING PAGE VIEW (Pepper-themed hero + Interactive Scroll Story)  -->
+  <!-- ===================================================================== -->
+  <div id="landing-view" class="min-h-screen flex flex-col bg-white dark:bg-[#0b121b]">
+
+    <!-- Landing Top Navbar -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-[#0b121b]/85 backdrop-blur-md border-b border-slate-100 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="flex items-center gap-2.5 shrink-0 focus:outline-none">
+          <div class="w-9 h-9 flex items-center justify-center" data-brand-logo=""></div>
+          <span class="text-lg sm:text-xl font-black tracking-tight text-[#121d2b] dark:text-white" data-i18n="brand_name">مسار</span>
+        </button>
+
+        <!-- Center Navigation Links (Desktop) -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <a href="#story-section" class="hover:text-[#121d2b] dark:hover:text-white transition" data-i18n="land_nav_problems">التحديات</a>
+          <a href="#solutions-section" class="hover:text-[#121d2b] dark:hover:text-white transition" data-i18n="land_nav_solutions">الحلول</a>
+          <a href="#preview-section" class="hover:text-[#121d2b] dark:hover:text-white transition" data-i18n="land_nav_preview">معاينة المنصة</a>
+        </nav>
+
+        <!-- Right Actions: Language Switcher + Theme + CTA -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="landing-lang-switcher" class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl text-[11px] font-bold"></div>
+
+          <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-sm transition" title="Theme">
+            <span class="theme-icon">🌙</span>
+          </button>
+
+          <button type="button" onclick="enterApp('dashboard')" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#121d2b] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="land_signin">دخول</button>
+
+          <button type="button" onclick="openOnboardingModal()" class="inline-flex items-center px-4 sm:px-5 py-2.5 rounded-xl bg-[#121d2b] hover:bg-[#1e2d40] dark:bg-[#e65c53] dark:hover:bg-[#d44c43] text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95" data-i18n="land_get_started">ابدأ مجاناً</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-14 sm:pt-20 pb-12 sm:pb-16 bg-gradient-to-b from-white via-[#f7f9fc] to-[#f4f6f9] dark:from-[#0b121b] dark:via-[#0e1723] dark:to-[#0b121b]">
+      <!-- Subtle geometric background circles -->
+      <div class="pointer-events-none absolute -top-24 start-1/2 -translate-x-1/2 w-[720px] h-[720px] rounded-full bg-[#e65c53]/[0.05] blur-3xl"></div>
+      <div class="pointer-events-none absolute top-10 end-10 w-64 h-64 rounded-full bg-[#121d2b]/[0.04] dark:bg-sky-500/[0.06] blur-2xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fdeceb] dark:bg-[#e65c53]/15 border border-[#e65c53]/25 text-[#e65c53] text-xs font-extrabold tracking-wide mb-6 animate-fade-in">
+          <span class="w-2 h-2 rounded-full bg-[#e65c53] animate-pulse"></span>
+          <span data-i18n="land_badge">مساحة ذكية لطلاب البكالوريا والجامعة</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[58px] font-black leading-[1.18] tracking-tight text-[#121d2b] dark:text-white max-w-4xl mx-auto animate-fade-in">
+          <span data-i18n="land_hero_line1">مستقبل دراسي أوضح.</span>
+          <br>
+          <span class="text-[#e65c53]" data-i18n="land_hero_line2">لكل موادك وامتحاناتك.</span>
+        </h1>
+
+        <p class="mt-5 text-sm sm:text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed font-medium animate-fade-in" data-i18n="land_hero_sub">اجمع موادك، ملاحظاتك، مواعيد امتحاناتك، ومؤقت التركيز في مكان واحد هادئ وسريع — مصمم خصيصاً ليتكيّف مع إيقاع البكالوريا والحياة الجامعية.</p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 animate-fade-in">
+          <button type="button" onclick="openOnboardingModal()" class="px-7 py-3.5 rounded-2xl bg-[#121d2b] hover:bg-[#1e2d40] dark:bg-[#e65c53] dark:hover:bg-[#d44c43] text-white text-sm sm:text-base font-extrabold shadow-lg shadow-[#121d2b]/15 dark:shadow-[#e65c53]/20 transition active:scale-95" data-i18n="land_cta_start">أنشئ مساحتك مجاناً</button>
+          <button type="button" onclick="enterApp('focus')" class="px-7 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[#121d2b] dark:text-white border border-slate-200 dark:border-slate-700 text-sm sm:text-base font-bold shadow-sm transition active:scale-95 flex items-center gap-2">
+            <span>⏱</span>
+            <span data-i18n="land_cta_focus">جرّب مؤقت التركيز</span>
+          </button>
+        </div>
+
+        <!-- Product Mock Preview (Pepper Dashboard Style) -->
+        <div id="preview-section" class="mt-12 sm:mt-16 scroll-mt-24">
+          <div class="mx-auto max-w-5xl rounded-[28px] sm:rounded-[34px] bg-white dark:bg-[#101926] border border-slate-200/90 dark:border-slate-800 shadow-[0_30px_80px_-20px_rgba(18,29,43,0.18)] overflow-hidden text-start cursor-pointer group transition hover:-translate-y-1" onclick="enterApp('dashboard')">
+            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[340px]">
+              <!-- Mini Curved Navy Sidebar -->
+              <div class="hidden md:flex md:col-span-3 flex-col bg-white dark:bg-[#101926]">
+                <div class="px-5 py-5 flex items-center gap-2.5">
+                  <div class="w-7 h-7" data-brand-logo=""></div>
+                  <span class="font-black text-base text-[#121d2b] dark:text-white" data-i18n="brand_name">مسار</span>
+                </div>
+                <div class="flex-1 bg-[#121d2b] pepper-sidebar-panel p-5 flex flex-col justify-between text-white">
+                  <div class="space-y-3 text-xs font-semibold">
+                    <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/15 text-white">
+                      <span>▣</span> <span data-i18n="nav_dashboard">لوحة اليوم</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-3 py-2 text-slate-400">
+                      <span>▤</span> <span data-i18n="nav_subjects">موادي</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-3 py-2 text-slate-400">
+                      <span>☑</span> <span data-i18n="nav_planner">المهام والامتحانات</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-3 py-2 text-slate-400">
+                      <span>⏱</span> <span data-i18n="nav_focus">وضع التركيز</span>
+                    </div>
+                  </div>
+                  <div class="relative overflow-hidden rounded-2xl bg-white text-[#121d2b] p-3.5 text-[11px] font-bold">
+                    <div class="relative z-10" data-i18n="mock_pro">مساحة مركّزة<br>بلا مشتّتات</div>
+                    <div class="absolute -bottom-3 -end-2 w-10 h-10 rounded-full bg-sky-400"></div>
+                    <div class="absolute -bottom-4 end-5 w-7 h-7 rounded-full bg-[#e65c53]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mini Main Dashboard Canvas -->
+              <div class="md:col-span-9 p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-5 bg-[#fbfcfd] dark:bg-[#0d1520]">
+                <!-- Middle 8 cols -->
+                <div class="md:col-span-8 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div class="text-lg font-black text-[#121d2b] dark:text-white" data-i18n="nav_dashboard">لوحة اليوم</div>
+                    <span class="px-2.5 py-1 rounded-full bg-[#fdeceb] text-[#e65c53] text-[10px] font-extrabold" data-i18n="mock_live">انقر للتجربة المباشرة →</span>
+                  </div>
+
+                  <!-- Dark Pepper Hero Card + Drawn Oval -->
+                  <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-4 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="relative overflow-hidden w-full sm:w-52 h-28 rounded-2xl bg-[#121d2b] text-white p-4 flex flex-col justify-between shrink-0">
+                      <!-- Coral sunburst rays -->
+                      <svg viewBox="0 0 120 120" class="pointer-events-none absolute -top-6 -end-6 w-28 h-28 opacity-95">
+                        <path d="M90,30 L120,0 L120,18 Z M90,30 L120,30 L120,44 Z M90,30 L114,56 L104,64 Z M90,30 L88,68 L76,65 Z M90,30 L64,54 L58,42 Z M90,30 L64,22 L72,10 Z M90,30 L88,0 L102,0 Z" fill="#e65c53"></path>
+                      </svg>
+                      <div class="text-[10px] font-bold text-slate-300 relative z-10" data-i18n="dash_next_exam">أقرب امتحان</div>
+                      <div class="relative z-10">
+                        <div class="text-xl font-black">12 <span class="text-xs font-semibold text-slate-300" data-i18n="unit_days">يوم</span></div>
+                        <div class="text-[10px] text-slate-300 mt-0.5">الرياضيات • BAC</div>
+                      </div>
+                    </div>
+                    <div class="flex-1 w-full space-y-2">
+                      <div class="inline-block relative px-3 py-1 font-black text-xl text-[#121d2b] dark:text-white">
+                        <span>8.5 h</span>
+                        <svg viewBox="0 0 100 44" class="pointer-events-none absolute inset-0 w-full h-full overflow-visible">
+                          <ellipse cx="50" cy="22" rx="48" ry="18" fill="none" stroke="#121d2b" class="dark:stroke-[#e65c53]" stroke-width="2" stroke-dasharray="220" stroke-linecap="round" transform="rotate(-4 50 22)"></ellipse>
+                        </svg>
+                      </div>
+                      <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500">
+                        <div class="flex justify-between"><span>✓</span><b class="text-emerald-600">14</b></div>
+                        <div class="flex justify-between"><span>🔥</span><b class="text-[#e65c53]">6 d</b></div>
+                      </div>
+                      <!-- Mini Contribution row -->
+                      <div class="flex gap-1 pt-1">
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-slate-100 dark:bg-slate-800"></span>
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-200"></span>
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-400"></span>
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-300"></span>
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-600"></span>
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-400"></span>
+                        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-200"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mini Tasks Table -->
+                  <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-3.5 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between py-1">
+                      <span class="font-bold text-[#121d2b] dark:text-slate-100 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>حل سلسلة تمارين الدوال</span>
+                      <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold" data-i18n="status_done">منجز</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-t border-slate-50 dark:border-slate-800">
+                      <span class="font-bold text-[#121d2b] dark:text-slate-100 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#e65c53]"></span>تلخيص الفصل الثاني</span>
+                      <span class="px-2 py-0.5 rounded-full bg-[#fdeceb] text-[#e65c53] text-[10px] font-bold" data-i18n="status_today">اليوم</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right 4 cols: Avatar + Hatched Pie Chart -->
+                <div class="md:col-span-4 space-y-3 flex flex-col justify-between">
+                  <div class="text-center pt-1">
+                    <div id="mock-preview-avatar" class="w-12 h-12 rounded-full mx-auto overflow-hidden border-2 border-slate-200 dark:border-slate-700 bg-[#f8f8f7] flex items-center justify-center shadow-sm"></div>
+                    <div class="text-[10px] text-slate-400 mt-1.5 font-semibold" data-i18n="mock_preview">معاينة المنصة</div>
+                  </div>
+                  <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-3 text-center">
+                    <svg viewBox="0 0 120 120" class="w-24 h-24 mx-auto">
+                      <defs>
+                        <pattern id="mockHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                          <rect width="6" height="6" fill="#121d2b"></rect>
+                          <line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.8"></line>
+                        </pattern>
+                      </defs>
+                      <path d="M58 62 L58 14 A48 48 0 1 0 104 49 Z" fill="url(#mockHatch)"></path>
+                      <path d="M64 56 L64 12 A44 44 0 0 1 106 44 Z" fill="#fdeceb" stroke="#e65c53" stroke-width="1.8"></path>
+                    </svg>
+                    <div class="flex items-center justify-center gap-3 text-[10px] font-bold text-slate-500 mt-1">
+                      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#121d2b] dark:bg-slate-200"></span>82%</span>
+                      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#e65c53]"></span>18%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- INTERACTIVE SCROLL STORYTELLING SECTION (Pixar-style Student)     -->
+    <!-- ================================================================= -->
+    <section id="story-section" class="relative bg-[#f4f6f9] dark:bg-[#0e1622] border-y border-slate-200/70 dark:border-slate-800/80" style="min-height: 280vh;">
+      <div class="sticky top-0 min-h-screen flex flex-col justify-center py-20 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto w-full text-center">
+          <h2 class="text-2xl sm:text-4xl font-black text-[#121d2b] dark:text-white tracking-tight" data-i18n="story_heading">أكبر التحديات التي يواجهها الطالب يومياً</h2>
+          <p class="mt-2 text-sm sm:text-base font-bold text-[#e65c53]" id="story-mood-label"></p>
+
+          <!-- Interactive Scene: 4 Floating Bubbles around the Student -->
+          <div class="relative mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-12 items-center gap-5 md:gap-4 min-h-[340px]">
+
+            <!-- Left Bubbles (Top & Bottom) -->
+            <div class="md:col-span-4 space-y-4 order-2 md:order-1">
+              <div id="story-bubble-0" onclick="setStoryStep(0)" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 text-start text-xs sm:text-sm font-bold leading-relaxed transition-all duration-300 border-[#e65c53] text-[#121d2b] dark:text-white shadow-xl scale-[1.03] opacity-100"></div>
+              <div id="story-bubble-3" onclick="setStoryStep(3)" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 text-start text-xs sm:text-sm font-bold leading-relaxed transition-all duration-300 border-slate-200/80 dark:border-slate-800 text-slate-400 dark:text-slate-500 shadow-sm opacity-55 hover:opacity-85"></div>
+            </div>
+
+            <!-- Centered Student Character (Pixar-style 3D shaded SVG) -->
+            <div class="md:col-span-4 flex flex-col items-center justify-center order-1 md:order-2">
+              <div class="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 animate-float">
+                <svg id="story-character-svg" viewBox="0 0 220 220" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="skinGrad" cx="46%" cy="38%" r="60%">
+                      <stop offset="0%" stop-color="#fde0c8"></stop>
+                      <stop offset="65%" stop-color="#f2ba91"></stop>
+                      <stop offset="100%" stop-color="#da9266"></stop>
+                    </radialGradient>
+                    <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#22d3ee"></stop>
+                      <stop offset="55%" stop-color="#06b6d4"></stop>
+                      <stop offset="100%" stop-color="#0284c7"></stop>
+                    </linearGradient>
+                    <linearGradient id="hairGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                      <stop offset="0%" stop-color="#4b4752"></stop>
+                      <stop offset="55%" stop-color="#29262e"></stop>
+                      <stop offset="100%" stop-color="#17151b"></stop>
+                    </linearGradient>
+                    <linearGradient id="strapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#fb923c"></stop>
+                      <stop offset="100%" stop-color="#ea580c"></stop>
+                    </linearGradient>
+                    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.38"></stop>
+                      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"></stop>
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Back Hood -->
+                  <path d="M62 152 Q110 128 158 152 L166 198 L54 198 Z" fill="#0891b2"></path>
+
+                  <!-- Shoulders / Cyan Hoodie Body -->
+                  <path d="M36 218 C38 170, 62 154, 110 154 C158 154, 182 170, 184 218 Z" fill="url(#hoodieGrad)"></path>
+                  <!-- Hoodie center shadow fold -->
+                  <path d="M84 162 Q110 180 136 162 L134 218 L86 218 Z" fill="#0891b2" opacity="0.28"></path>
+                  <!-- Hoodie collar rim -->
+                  <path d="M74 156 Q110 176 146 156" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"></path>
+                  <!-- Drawstrings -->
+                  <path d="M98 166 Q96 184 97 196" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"></path>
+                  <path d="M122 166 Q124 184 123 196" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"></path>
+
+                  <!-- Orange Backpack Straps -->
+                  <path d="M66 160 L80 160 L75 218 L60 218 Z" fill="url(#strapGrad)"></path>
+                  <path d="M154 160 L140 160 L145 218 L160 218 Z" fill="url(#strapGrad)"></path>
+                  <rect x="61" y="188" width="16" height="5" rx="2" fill="#c2410c"></rect>
+                  <rect x="143" y="188" width="16" height="5" rx="2" fill="#c2410c"></rect>
+
+                  <!-- Hands gripping straps -->
+                  <g>
+                    <rect x="57" y="176" width="24" height="22" rx="11" fill="url(#skinGrad)"></rect>
+                    <path d="M62 184 H77 M62 190 H76" stroke="#d48c60" stroke-width="1.6" stroke-linecap="round"></path>
+                    <rect x="139" y="176" width="24" height="22" rx="11" fill="url(#skinGrad)"></rect>
+                    <path d="M143 184 H158 M144 190 H158" stroke="#d48c60" stroke-width="1.6" stroke-linecap="round"></path>
+                  </g>
+
+                  <!-- Neck -->
+                  <rect x="96" y="132" width="28" height="32" rx="12" fill="#df9f74"></rect>
+                  <ellipse cx="110" cy="144" rx="14" ry="8" fill="#c77e52" opacity="0.35"></ellipse>
+
+                  <!-- Back Hair Volume -->
+                  <path d="M62 96 C54 66, 72 34, 110 34 C148 34, 166 66, 158 96 Z" fill="#1e1b24"></path>
+
+                  <!-- Ears -->
+                  <ellipse cx="69" cy="103" rx="9" ry="12" fill="#eab087"></ellipse>
+                  <ellipse cx="70" cy="103" rx="4.5" ry="6.5" fill="#d38e64"></ellipse>
+                  <ellipse cx="151" cy="103" rx="9" ry="12" fill="#eab087"></ellipse>
+                  <ellipse cx="150" cy="103" rx="4.5" ry="6.5" fill="#d38e64"></ellipse>
+
+                  <!-- Head Base (dynamic tilt group) -->
+                  <g id="char-head-group" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 110px 110px; transform: rotate(0deg);">
+                    <path d="M72 95 C72 60, 148 60, 148 95 C148 128, 130 144, 110 144 C90 144, 72 128, 72 95 Z" fill="url(#skinGrad)"></path>
+                    <!-- Soft rosy cheeks -->
+                    <ellipse cx="86" cy="113" rx="10" ry="6" fill="url(#cheekGrad)"></ellipse>
+                    <ellipse cx="134" cy="113" rx="10" ry="6" fill="url(#cheekGrad)"></ellipse>
+                    <!-- Nose -->
+                    <ellipse cx="110" cy="111" rx="5.5" ry="4" fill="#e19c70" opacity="0.72"></ellipse>
+                    <ellipse cx="108.5" cy="109.5" rx="2.2" ry="1.3" fill="#ffe7d6" opacity="0.65"></ellipse>
+
+                    <!-- Eyes Layer (updated dynamically by JS) -->
+                    <g id="char-eyes"></g>
+
+                    <!-- Eyebrows Layer (updated dynamically by JS) -->
+                    <g id="char-brows"></g>
+
+                    <!-- Mouth Layer (updated dynamically by JS) -->
+                    <g id="char-mouth"></g>
+
+                    <!-- Wavy Dark Top Hair -->
+                    <path d="M64 90 C62 62, 74 44, 96 42 C102 32, 122 30, 134 40 C150 38, 160 56, 156 88 C151 74, 142 66, 128 69 C118 59, 98 58, 86 70 C76 66, 68 74, 64 90 Z" fill="url(#hairGrad)"></path>
+                    <path d="M84 48 Q106 38 128 46" fill="none" stroke="#646070" stroke-width="3" stroke-linecap="round" opacity="0.5"></path>
+                    <path d="M74 62 Q86 52 100 56" fill="none" stroke="#646070" stroke-width="2.2" stroke-linecap="round" opacity="0.45"></path>
+                    <!-- Side swept tuft -->
+                    <path d="M90 66 Q104 75 116 64 Q102 60 90 66 Z" fill="#2b2731"></path>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Step Indicator Pills (Mobile & Desktop) -->
+              <div class="mt-4 flex items-center gap-2" id="story-dots"></div>
+            </div>
+
+            <!-- Right Bubbles (Top & Bottom) -->
+            <div class="md:col-span-4 space-y-4 order-3">
+              <div id="story-bubble-1" onclick="setStoryStep(1)" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 text-start text-xs sm:text-sm font-bold leading-relaxed transition-all duration-300 border-slate-200/80 dark:border-slate-800 text-slate-400 dark:text-slate-500 shadow-sm opacity-55 hover:opacity-85"></div>
+              <div id="story-bubble-2" onclick="setStoryStep(2)" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 text-start text-xs sm:text-sm font-bold leading-relaxed transition-all duration-300 border-slate-200/80 dark:border-slate-800 text-slate-400 dark:text-slate-500 shadow-sm opacity-55 hover:opacity-85"></div>
+            </div>
+          </div>
+
+          <p class="mt-6 text-xs text-slate-400 font-semibold" data-i18n="story_scroll_hint">مرّر للأسفل أو اضغط على أي فقاعة لتبديل المرحلة ↓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions-section" class="py-20 sm:py-24 bg-white dark:bg-[#0b121b] scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[#121d2b] dark:text-slate-200 text-xs font-extrabold mb-3" data-i18n="sol_badge">كيف يحل مسار المشكلة؟</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-[#121d2b] dark:text-white tracking-tight" data-i18n="sol_title">أربع أدوات مترابطة لراحة بالك طوال السنة</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-3xl bg-[#f7f9fc] dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 hover:-translate-y-1 transition">
+            <div class="w-12 h-12 rounded-2xl bg-[#121d2b] text-white flex items-center justify-center text-xl mb-4">▤</div>
+            <h3 class="text-base font-extrabold text-[#121d2b] dark:text-white mb-2" data-i18n="sol_1_title">موادي منظمة</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="sol_1_desc">ملاحظات، ملفات، ومهام كل مادة مجمعة في بطاقة واحدة ملونة.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-[#f7f9fc] dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 hover:-translate-y-1 transition">
+            <div class="w-12 h-12 rounded-2xl bg-[#e65c53] text-white flex items-center justify-center text-xl mb-4">☑</div>
+            <h3 class="text-base font-extrabold text-[#121d2b] dark:text-white mb-2" data-i18n="sol_2_title">تخطيط والعدّ التنازلي</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="sol_2_desc">راقب أقرب امتحان ونظّم مهامك اليومية بوضوح ودون توتر.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-[#f7f9fc] dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 hover:-translate-y-1 transition">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-xl mb-4">⏱</div>
+            <h3 class="text-base font-extrabold text-[#121d2b] dark:text-white mb-2" data-i18n="sol_3_title">وضع التركيز</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="sol_3_desc">مؤقت Pomodoro أو عداد حر يحفظ ساعاتك مباشرة في مخطط الإنجاز.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-[#f7f9fc] dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 hover:-translate-y-1 transition">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl mb-4">▥</div>
+            <h3 class="text-base font-extrabold text-[#121d2b] dark:text-white mb-2" data-i18n="sol_4_title">المكتبة والمشاركة</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="sol_4_desc">شارك ملخصاتك مع زملائك برابط مباشر نظيف لا يحتاج لتسجيل دخول.</p>
+          </div>
+        </div>
+
+        <!-- Dark Final CTA Banner -->
+        <div class="mt-16 relative overflow-hidden rounded-[32px] bg-[#121d2b] text-white p-8 sm:p-12 text-center shadow-2xl">
+          <svg viewBox="0 0 180 180" class="pointer-events-none absolute -top-12 -end-12 w-56 h-56 opacity-90">
+            <path d="M120,60 L180,0 L180,30 Z M120,60 L180,60 L180,82 Z M120,60 L166,105 L146,120 Z M120,60 L116,125 L94,120 Z M120,60 L74,98 L62,78 Z M120,60 L76,42 L90,22 Z M120,60 L116,0 L140,0 Z" fill="#e65c53"></path>
+          </svg>
+          <div class="relative z-10 max-w-xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-black tracking-tight" data-i18n="cta_final_title">جاهز لتنظيم دراستك في دقيقة واحدة؟</h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-300" data-i18n="cta_final_sub">اختر مسارك (بكالوريا أو جامعة)، حدّد صورتك الرمزية، وابدأ فوراً مجاناً.</p>
+            <div class="mt-7 flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="openOnboardingModal()" class="px-7 py-3.5 rounded-2xl bg-[#e65c53] hover:bg-[#d44c43] text-white text-sm sm:text-base font-extrabold shadow-lg transition active:scale-95" data-i18n="cta_final_btn">ابدأ نموذج الإعداد الآن</button>
+              <button type="button" onclick="enterApp('dashboard')" class="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white text-sm sm:text-base font-bold border border-white/15 transition active:scale-95" data-i18n="cta_demo_btn">دخول النسخة التجريبية</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-[#0b121b] border-t border-slate-100 dark:border-slate-800/80 py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="flex items-center gap-2.5">
+          <div class="w-6 h-6" data-brand-logo=""></div>
+          <span class="font-extrabold text-[#121d2b] dark:text-white text-sm" data-i18n="brand_name">مسار</span>
+          <span>•</span>
+          <span data-i18n="footer_copy">نموذج أولي تفاعلي لمساحة الطالب</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openExportFilesModal()" class="font-bold text-[#e65c53] hover:underline" data-i18n="export_btn">تصدير الملفات (HTML/CSS/JS)</button>
+          <button type="button" onclick="enterApp('dashboard')" class="font-bold text-[#121d2b] dark:text-slate-300 hover:underline" data-i18n="nav_dashboard">لوحة اليوم</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. APPLICATION SHELL (Pepper Dashboard Curved Navy Sidebar)           -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col lg:flex-row bg-white dark:bg-[#0b121b] hidden">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 xl:w-[270px] shrink-0 bg-white dark:bg-[#0b121b] sticky top-0 h-screen select-none">
+      <!-- Top White Brand Header -->
+      <div class="h-20 px-6 flex items-center justify-between">
+        <button type="button" onclick="goToLanding()" class="flex items-center gap-3 focus:outline-none group" title="Landing Page">
+          <div class="w-9 h-9 flex items-center justify-center group-hover:scale-105 transition" data-brand-logo=""></div>
+          <span class="text-xl font-black tracking-tight text-[#121d2b] dark:text-white" data-i18n="brand_name">مسار</span>
+        </button>
+      </div>
+
+      <!-- Curved Navy Panel -->
+      <div class="flex-1 bg-[#121d2b] pepper-sidebar-panel flex flex-col justify-between p-5 text-white overflow-y-auto">
+        <nav id="desktop-nav" class="space-y-1.5 mt-2"></nav>
+
+        <!-- Bottom Promo Card + Landing Return -->
+        <div class="space-y-4 mt-6">
+          <button type="button" onclick="navigate('focus')" class="w-full text-start relative overflow-hidden rounded-3xl bg-white text-[#121d2b] p-5 shadow-lg group hover:scale-[1.02] transition">
+            <div class="relative z-10 max-w-[140px]">
+              <div class="text-xs font-semibold text-slate-500" data-i18n="promo_top">وضع التركيز</div>
+              <div class="text-sm font-black leading-snug mt-0.5" data-i18n="promo_title">ابدأ جلسة عميقة الآن</div>
+            </div>
+            <div class="absolute -bottom-5 -end-3 w-16 h-16 rounded-full bg-sky-400 group-hover:scale-110 transition"></div>
+            <div class="absolute -bottom-6 end-9 w-11 h-11 rounded-full bg-[#e65c53] group-hover:scale-110 transition"></div>
+          </button>
+
+          <button type="button" onclick="goToLanding()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <span class="text-base">↩</span>
+            <span data-i18n="btn_back_landing">الواجهة الرئيسية</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0 bg-[#f7f8fb] dark:bg-[#0d141d]">
+
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-30 bg-[#f7f8fb]/90 dark:bg-[#0d141d]/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80">
+        <div class="px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-3">
+          <!-- Left: Mobile Logo + Page Title -->
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" onclick="goToLanding()" class="lg:hidden w-8 h-8 shrink-0" data-brand-logo="" title="Landing"></button>
+            <div class="min-w-0">
+              <h1 id="topbar-title" class="text-base sm:text-xl font-black text-[#121d2b] dark:text-white truncate">لوحة اليوم</h1>
+              <p id="topbar-subtitle" class="hidden sm:block text-xs text-slate-400 truncate">نظرة سريعة على يومك الدراسي وإنجازك</p>
+            </div>
+          </div>
+
+          <!-- Center: Search Bar (Desktop) -->
+          <div class="hidden md:flex items-center relative w-full max-w-xs lg:max-w-sm">
+            <span class="absolute start-3.5 text-slate-400 text-sm pointer-events-none">🔍</span>
+            <input id="global-search-input" type="search" oninput="handleGlobalSearch(this.value)" placeholder="ابحث في المهام أو المواد..." data-i18n-placeholder="search_placeholder" class="w-full ps-9 pe-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#121d2b]/15 dark:focus:ring-[#e65c53]/40">
+          </div>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2 shrink-0">
+            <div id="app-lang-switcher" class="hidden sm:inline-flex items-center bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-0.5 rounded-xl text-[11px] font-bold"></div>
+
+            <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center text-sm transition" title="Theme">
+              <span class="theme-icon">🌙</span>
+            </button>
+
+            <button type="button" onclick="openTaskModal()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#121d2b] hover:bg-[#1e2d40] dark:bg-[#e65c53] dark:hover:bg-[#d44c43] text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">
+              <span>+</span>
+              <span data-i18n="btn_new_task" class="hidden sm:inline">مهمة جديدة</span>
+              <span data-i18n="btn_task_short" class="sm:hidden">مهمة</span>
+            </button>
+
+            <button id="topbar-avatar-btn" type="button" onclick="openAvatarModal()" class="shrink-0 rounded-full hover:scale-105 transition focus:outline-none focus:ring-2 focus:ring-[#e65c53]/50" title="انقر لتغيير الصورة الرمزية">
+        <div class="w-9 h-9 border-2  rounded-full overflow-hidden flex items-center justify-center shrink-0 border-slate-200 dark:border-slate-700 bg-[#f8f8f7]">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#f7f7f7"></rect>
+          <path d="M 35 37 C 37 22, 58 18, 72 28 C 85 38, 86 60, 74 72 C 62 84, 40 82, 34 67 C 32 62, 36 56, 33 52 C 30 49, 27 56, 21 53 C 15 50, 16 39, 23 37 C 28 36, 29 43, 33 41 C 35 40, 35 38, 35 37 Z" fill="#090909"></path>
+          <ellipse cx="56" cy="39" rx="8.2" ry="11.5" transform="rotate(-15 56 39)" fill="#f7f7f7"></ellipse>
+          <ellipse cx="71.5" cy="40" rx="5.2" ry="9" transform="rotate(-22 71.5 40)" fill="#f7f7f7"></ellipse>
+        </svg>
+        </div>
+      </button>
+
+            <button type="button" onclick="navigate('settings')" class="lg:hidden w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center text-sm" title="Settings">
+              ⚙️
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Route Content Area -->
+      <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 max-w-7xl w-full mx-auto animate-fade-in"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#101926]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around"></nav>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="fixed bottom-20 lg:bottom-6 start-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. APPLICATION JAVASCRIPT ENGINE                                      -->
+  <!-- ===================================================================== -->
+  <script src="script.js"></script>
+
+</body></html>
